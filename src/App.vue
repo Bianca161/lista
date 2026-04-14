@@ -19,13 +19,12 @@ import ButtonChid from './components/ButtonChid.vue';
       <button>Adicionar</button>
 
       <ul>
-         <Task v-for="tarefa in tarefasFiltradas" :desc="tarefa.desc" :key="tarefa.id"/>
+        <Task v-for="tarefa in tarefasFiltradas" :desc="tarefa.desc" :key="tarefa.id" />
       </ul>
- <ul>
-      <Task v-for="tarefa in tarefasFiltradas" :desc="tarefa.desc" :key="tarefa.id" :id="tarefa.id"
-      @excluir=""/>
-    </ul>
-    import Task from "./components/Task.vue";
+      <ul>
+        <Task v-for="tarefa in tarefasFiltradas" :desc="tarefa.desc" :key="tarefa.id" :id="tarefa.id" @excluir="" />
+      </ul>
+
     </div>
   </div>
 </template>
