@@ -1,4 +1,4 @@
-<script>
+<script setup>
 import Task from './components/Task.vue'
 
 export default {
