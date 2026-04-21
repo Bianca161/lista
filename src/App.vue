@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 import ListaChild from './components/ListaChild.vue'
 
-
+import { useListaStore } from './stores/listaStore'
+const listaStore = useListaStore()
+  
 </script>
 
 <template>
