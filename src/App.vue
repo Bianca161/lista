@@ -110,7 +110,7 @@ const tarefasFiltradas = computed(() => {
 }
 
 button {
-  background-color: rgb(33, 33, 138);
+  background-color: rgb(50, 6, 100);
   border: none;
   color: white;
   font-size: 14px;
@@ -121,9 +121,10 @@ button {
 }
 
 h1 {
-  color: black;
+  color: rgb(92, 29, 194);
   font-weight: bold;
   padding: 1vw 7vw;
+  font-size: 2vw;
 }
 
 input {
@@ -136,6 +137,7 @@ input {
 p {
   display: flex;
   font-size: 15px;
-  color: black;
+  color: rgb(119, 28, 161);
+  font-weight: bold;
 }
 </style>
