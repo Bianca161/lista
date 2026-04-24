@@ -36,6 +36,7 @@ function excluirTarefa(id) {
   produtos.value = produtos.value.filter(p => p.id !== id);
 }
 
+
 function alternarStatus(id) {
   const posicao = produtos.value.findIndex(item => item.id === id);
   if (posicao !== -1) {
