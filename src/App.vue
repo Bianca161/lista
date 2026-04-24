@@ -11,13 +11,13 @@ const filtro = ref('');
 
 function salvarEdicao() {
   if (!novaTarefa.value.trim()) return;
-  
+
   if (alterando.value !== -1) {
-    
+
     produtos.value[alterando.value].desc = novaTarefa.value;
     alterando.value = -1;
   } else {
-    
+
     const novoId = produtos.value.length + 1;
     produtos.value.push({ id: novoId, desc: novaTarefa.value, status: 'pendente' });
   }
@@ -60,7 +60,7 @@ const tarefasFiltradas = computed(() => {
     return produtos.value;
   }
 });
- 
+
 </script>
 
 <template>
@@ -78,29 +78,36 @@ const tarefasFiltradas = computed(() => {
       <label>Adicionar Tarefa</label>
       <input type="text" v-model="novaTarefa" placeholder="Digite a nova tarefa">
       <button @click.prevent="salvarEdicao()">Adicionar Tarefa</button>
-      
+
     </div>
 
     <div>
       <ul>
-        <ProdutoChild v-for="produto in tarefasFiltradas" :key="produto.id" :desc="produto.desc" :status="produto.status"
-          :id="produto.id" @excluir="excluirTarefa" @alternar="alternarStatus" @editar="editarTarefa">
+        <ProdutoChild v-for="produto in tarefasFiltradas" :key="produto.id" :desc="produto.desc"
+          :status="produto.status" :id="produto.id" @excluir="excluirTarefa" @alternar="alternarStatus"
+          @editar="editarTarefa">
 
         </ProdutoChild>
       </ul>
 
     </div>
-    
-     <input type="text" placeholder="Filtrar Tarefas" v-model="filtro">
 
-      <div class="contador">
-          <p>Pendentes: {{ totalPendentes }}</p>
-          <p>Concluídas: {{ totalConcluidas }}</p>
-        </div>
+    <input type="text" placeholder="Filtrar Tarefas" v-model="filtro">
+
+    <div class="contador">
+      <p>Pendentes: {{ totalPendentes }}</p>
+      <p>Concluídas: {{ totalConcluidas }}</p>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.container {
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+
+}
 
 button {
   background-color: rgb(33, 33, 138);
@@ -113,4 +120,22 @@ button {
   padding: 3px 10px;
 }
 
+h1 {
+  color: black;
+  font-weight: bold;
+  padding: 1vw 7vw;
+}
+
+input {
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+p {
+  display: flex;
+  font-size: 15px;
+  color: black;
+}
 </style>
